@@ -427,7 +427,7 @@ function renderNow(snapshot) {
     return `
       <article class="now-card live-group-card drop-zone" data-drop-target="open-tabs" data-drop-label="${escapeHtml(group.label || friendlyDomain(group.domain))}">
         <div class="now-card-head">
-          <div>
+          <div class="now-card-title-block">
             <div class="now-card-title" title="${escapeHtml(group.label || friendlyDomain(group.domain))}">${escapeHtml(truncateMiddle(group.label || friendlyDomain(group.domain), 16))}</div>
             <div class="now-card-meta">${group.tabs.length} tabs${group.duplicateCount ? ` · ${group.duplicateCount} duplicates` : ''}</div>
           </div>
