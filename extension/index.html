@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TABBOUT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="surface top-stage">
+      <div class="top-stage-rail">
+        <div class="eyebrow">TABBOUT</div>
+        <h1 id="greeting"></h1>
+        <div class="date-display" id="dateDisplay"></div>
+        <div class="rail-metrics">
+          <div class="sync-pill" id="syncPill">Checking sync…</div>
+          <div class="hero-metric">
+            <span class="hero-metric-label">Live</span>
+            <span class="hero-metric-value" id="statTabs">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-stage-main drop-zone" data-drop-target="open-tabs" data-drop-label="Open tabs">
+        <div class="surface-head top-stage-head">
+          <div>
+            <div class="surface-kicker">Now</div>
+            <h2>Open tabs</h2>
+          </div>
+          <div class="surface-meta compact-meta">
+            <div class="metric-text" id="nowCount">0 tabs</div>
+            <button class="utility-button utility-button-label" data-action="capture-window" title="Save current window" aria-label="Save current window">
+              <span>Save</span>
+            </button>
+            <button class="utility-button close-utility-button" data-action="close-all-open-tabs" title="Close all live tabs" aria-label="Close all live tabs">
+              <span class="icon-slot" data-icon-name="close"></span>
+              <span class="sr-only">Close all live tabs</span>
+            </button>
+            <details class="menu-shell toolbar-menu">
+              <summary class="utility-button" title="More actions" aria-label="More actions">
+                <span class="icon-slot" data-icon-name="more"></span>
+                <span class="sr-only">More actions</span>
+              </summary>
+              <div class="menu-panel">
+                <button class="menu-item" data-action="open-create-collection">
+                  <span class="icon-slot" data-icon-name="plus"></span>
+                  <span>New collection</span>
+                </button>
+                <button class="menu-item" data-action="open-import-modal">
+                  <span class="icon-slot" data-icon-name="import"></span>
+                  <span>Import</span>
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="panel-banner-slot" id="tabOutDupeBanner"></div>
+        <div class="now-grid" id="nowGrid"></div>
+      </div>
+    </header>
+
+    <div class="status-banner" id="syncBanner" hidden></div>
+
+    <main class="dashboard">
+
+      <section class="surface surface-library drop-zone" data-drop-target="captured" data-drop-label="Captured">
+        <div class="surface-head">
+          <div>
+            <div class="surface-kicker">Library</div>
+            <h2>Collections</h2>
+          </div>
+          <div class="surface-meta">
+            <div class="metric-chip" id="libraryCount">0 collections</div>
+          </div>
+        </div>
+        <div class="collection-stack" id="libraryRoot"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="modal-eyebrow" id="modalEyebrow"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="config.local.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

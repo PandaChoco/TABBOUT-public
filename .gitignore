@@ -1,0 +1,7 @@
+.DS_Store
+CODEX_LOCALIZATION_GUIDE.zh-CN.md
+ChatGPT Image*.png
+Tab-out.pen
+toby-export-*.json
+extension/config.local.js
+!extension/config.local.js
