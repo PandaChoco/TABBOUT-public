@@ -1,5 +1,7 @@
 # TABBOUT
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 **TABBOUT** is a local-first Chrome new-tab extension for people who live with too many tabs open.
 
 It replaces the blank new-tab page with a calm dashboard of your current tabs, grouped by domain, plus a bookmark-backed library for links you want to keep.
