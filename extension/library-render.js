@@ -152,7 +152,7 @@ function renderGroupCard(title, meta, bodyHtml, menuItems, groupId = '') {
   return `
     <article class="now-card library-group-card drop-zone" ${dropAttrs}>
       <div class="now-card-head">
-        <div>
+        <div class="now-card-title-block">
           <div class="now-card-title" title="${escapeHtml(title)}">${escapeHtml(truncateMiddle(title, 18))}</div>
           <div class="now-card-meta">${escapeHtml(meta)}</div>
         </div>
