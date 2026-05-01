@@ -1,0 +1,22 @@
+<svg width="960" height="420" viewBox="0 0 960 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Chrome Load unpacked guide</title>
+  <desc id="desc">A simplified Chrome extensions page showing Developer mode and the Load unpacked button.</desc>
+  <rect width="960" height="420" rx="28" fill="#F7F8FB"/>
+  <rect x="56" y="56" width="848" height="308" rx="20" fill="white" stroke="#D9DEE8"/>
+  <text x="96" y="116" fill="#14213D" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="700">Extensions</text>
+  <rect x="678" y="84" width="152" height="44" rx="22" fill="#EAF7EE"/>
+  <circle cx="806" cy="106" r="18" fill="#2DA44E"/>
+  <text x="514" y="113" fill="#5B6680" font-family="Inter, Arial, sans-serif" font-size="20">Developer mode</text>
+  <rect x="96" y="160" width="180" height="48" rx="10" fill="#EEF3FF" stroke="#B9C7E8"/>
+  <text x="186" y="191" fill="#2850A7" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">Load unpacked</text>
+  <rect x="96" y="244" width="322" height="72" rx="14" fill="#F6F8FA" stroke="#D9DEE8"/>
+  <rect x="118" y="266" width="42" height="30" rx="7" fill="#C7D2FE"/>
+  <path d="M118 272H160V264C160 260.686 157.314 258 154 258H138L132 252H124C120.686 252 118 254.686 118 258V272Z" fill="#A5B4FC"/>
+  <text x="180" y="289" fill="#14213D" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">extension/</text>
+  <path d="M330 182C408 180 477 155 536 116" stroke="#8B9AB1" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"/>
+  <path d="M536 116L526 136L515 117L536 116Z" fill="#8B9AB1"/>
+  <path d="M294 210C332 244 363 258 418 272" stroke="#8B9AB1" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"/>
+  <path d="M418 272L397 278L407 259L418 272Z" fill="#8B9AB1"/>
+  <text x="514" y="248" fill="#14213D" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">Choose the extension folder</text>
+  <text x="514" y="284" fill="#5B6680" font-family="Inter, Arial, sans-serif" font-size="22">It must contain manifest.json.</text>
+</svg>
