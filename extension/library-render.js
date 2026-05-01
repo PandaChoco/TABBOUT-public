@@ -84,6 +84,8 @@ function renderLinkRow(link, options = {}) {
           src="${escapeHtml(faviconCandidates[0])}"
           data-favicon-candidates="${escapeHtml(faviconCandidates.join('|'))}"
           data-favicon-index="0"
+          referrerpolicy="no-referrer"
+          decoding="async"
           alt=""
         >
       ` : ''}
