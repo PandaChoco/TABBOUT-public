@@ -8,6 +8,8 @@ It replaces the blank new-tab page with a calm dashboard of your current tabs, g
 
 No server. No account. No analytics. Your tab data stays in Chrome.
 
+![TABBOUT preview](docs/assets/tabbout-preview.png)
+
 ## Origin
 
 TABBOUT is forked from [zarazhangrui/tab-out](https://github.com/zarazhangrui/tab-out).
@@ -39,6 +41,35 @@ Chrome's tab strip is fine until a research session becomes 40 tabs. TABBOUT giv
 
 ## Install
 
+TABBOUT is just a Chrome extension folder. You do not need Git, npm, Node.js, or a build step to use it.
+
+### Option A: Download ZIP
+
+Use this if you just want to install the extension.
+
+1. Open this GitHub repository page.
+2. Click the green **Code** button.
+3. Click **Download ZIP**.
+
+![Download ZIP from GitHub](docs/assets/download-zip-guide.svg)
+
+4. Unzip the downloaded file.
+5. Open the unzipped folder. You should see an `extension/` folder inside it.
+
+The folder you will load into Chrome is:
+
+```text
+TABBOUT-public-main/
+└── extension/
+    ├── manifest.json
+    ├── index.html
+    └── app.js
+```
+
+### Option B: Clone with Git
+
+Use this if you already use Git.
+
 1. Clone the repo:
 
 ```bash
@@ -46,17 +77,33 @@ git clone https://github.com/PandaChoco/TABBOUT-public.git
 cd TABBOUT-public
 ```
 
-2. Open Chrome extensions:
+The folder you will load into Chrome is:
+
+```text
+TABBOUT-public/extension/
+```
+
+### Load the Extension in Chrome
+
+After downloading or cloning the project:
+
+1. Open Chrome extensions:
 
 ```text
 chrome://extensions
 ```
 
-3. Turn on **Developer mode**.
+2. Turn on **Developer mode** in the top-right corner.
 
-4. Click **Load unpacked** and select the `extension/` folder.
+3. Click **Load unpacked**.
+
+4. Select the `extension/` folder. Do not select the whole project folder.
+
+![Load unpacked in Chrome](docs/assets/load-unpacked-guide.svg)
 
 5. Open a new tab.
+
+If Chrome says the manifest is missing, you selected the wrong folder. Select the folder that directly contains `manifest.json`.
 
 ## Storage
 

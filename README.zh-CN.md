@@ -8,6 +8,8 @@
 
 没有服务器。没有账号。没有分析追踪。你的 tab 数据留在 Chrome 里。
 
+![TABBOUT 预览](docs/assets/tabbout-preview.png)
+
 ## 项目来源
 
 TABBOUT fork 自 [zarazhangrui/tab-out](https://github.com/zarazhangrui/tab-out)。
@@ -42,6 +44,35 @@ TABBOUT 给这种混乱状态一个可见的结构：
 
 ## 安装
 
+TABBOUT 只是一个 Chrome 扩展文件夹。不需要懂 Git，不需要 npm，不需要 Node.js，也不需要编译。
+
+### 方式 A：Download ZIP
+
+如果你只是想安装使用，推荐这个方式。
+
+1. 打开这个 GitHub 仓库页面。
+2. 点击绿色的 **Code** 按钮。
+3. 点击 **Download ZIP**。
+
+![从 GitHub 下载 ZIP](docs/assets/download-zip-guide.svg)
+
+4. 解压下载好的 ZIP 文件。
+5. 打开解压后的文件夹，里面会有一个 `extension/` 文件夹。
+
+等一下要让 Chrome 选择的是这个文件夹：
+
+```text
+TABBOUT-public-main/
+└── extension/
+    ├── manifest.json
+    ├── index.html
+    └── app.js
+```
+
+### 方式 B：用 Git 克隆
+
+如果你本来就会用 Git，也可以用这个方式。
+
 1. 克隆仓库：
 
 ```bash
@@ -49,17 +80,33 @@ git clone https://github.com/PandaChoco/TABBOUT-public.git
 cd TABBOUT-public
 ```
 
-2. 打开 Chrome 扩展管理页面：
+等一下要让 Chrome 选择的是：
+
+```text
+TABBOUT-public/extension/
+```
+
+### 在 Chrome 里加载扩展
+
+下载 ZIP 或 Git 克隆完成后：
+
+1. 打开 Chrome 扩展管理页面：
 
 ```text
 chrome://extensions
 ```
 
-3. 打开右上角的 **Developer mode / 开发者模式**。
+2. 打开右上角的 **Developer mode / 开发者模式**。
 
-4. 点击 **Load unpacked / 加载已解压的扩展程序**，选择 `extension/` 文件夹。
+3. 点击 **Load unpacked / 加载已解压的扩展程序**。
+
+4. 选择 `extension/` 文件夹。不要选择整个项目文件夹。
+
+![在 Chrome 里加载 extension 文件夹](docs/assets/load-unpacked-guide.svg)
 
 5. 打开一个新标签页。
+
+如果 Chrome 提示找不到 manifest，说明选错文件夹了。请选择那个直接包含 `manifest.json` 的 `extension/` 文件夹。
 
 ## 数据存在哪里
 
