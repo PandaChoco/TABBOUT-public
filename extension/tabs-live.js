@@ -1,5 +1,7 @@
 import { renderIconSlot } from './ui-icons.js';
 
+const FAVICON_SIZE = 64;
+
 const FRIENDLY_DOMAINS = {
   'github.com': 'GitHub',
   'www.github.com': 'GitHub',
@@ -19,11 +21,15 @@ const FRIENDLY_DOMAINS = {
   'local-files': 'Local Files',
 };
 
+function isUsableFaviconUrl(url) {
+  return Boolean(url) && !String(url).startsWith('chrome://');
+}
+
 function getFaviconUrl(url) {
   if (!url || url.startsWith('chrome://') || url.startsWith('chrome-extension://') || url.startsWith('about:')) {
     return '';
   }
-  return `${chrome.runtime.getURL('/_favicon/')}?pageUrl=${encodeURIComponent(url)}&size=32`;
+  return `${chrome.runtime.getURL('/_favicon/')}?pageUrl=${encodeURIComponent(url)}&size=${FAVICON_SIZE}`;
 }
 
 function getOriginFaviconUrl(url) {
@@ -32,8 +38,9 @@ function getOriginFaviconUrl(url) {
   return `${parsed.origin}/favicon.ico`;
 }
 
-function getFaviconCandidates(url) {
+function getFaviconCandidates(url, preferredUrl = '') {
   return [
+    isUsableFaviconUrl(preferredUrl) ? preferredUrl : '',
     getFaviconUrl(url),
     getOriginFaviconUrl(url),
   ].filter((candidate, index, list) => candidate && list.indexOf(candidate) === index);
@@ -192,6 +199,7 @@ async function loadLiveSnapshot() {
     id: tab.id,
     url: tab.url,
     title: tab.title,
+    favIconUrl: tab.favIconUrl,
     windowId: tab.windowId,
     index: tab.index,
     active: tab.active,
@@ -351,7 +359,7 @@ function renderNow(snapshot) {
         label = `${parsed.port} ${label}`;
       }
       const compactLabel = truncateEnd(label, 34);
-      const faviconCandidates = getFaviconCandidates(tab.url);
+      const faviconCandidates = getFaviconCandidates(tab.url, tab.favIconUrl);
       const faviconMarkup = `
         <span class="favicon-shell" aria-hidden="true">
           ${faviconCandidates[0] ? `
@@ -360,6 +368,8 @@ function renderNow(snapshot) {
               src="${escapeHtml(faviconCandidates[0])}"
               data-favicon-candidates="${escapeHtml(faviconCandidates.join('|'))}"
               data-favicon-index="0"
+              referrerpolicy="no-referrer"
+              decoding="async"
               alt=""
             >
           ` : ''}
@@ -584,6 +594,7 @@ export {
   closeLiveGroup,
   closeLiveTab,
   closeTabOutDupes,
+  FAVICON_SIZE,
   faviconFallbackLabel,
   focusTab,
   getFaviconCandidates,
